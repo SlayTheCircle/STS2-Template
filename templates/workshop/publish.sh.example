@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Compatibility entry for an explicitly requested Workshop submission.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export STEAM_ACCOUNT="${1:?Usage: publish.sh steam-login tag [--create | --refresh-description]}"
+shift
+exec bash scripts/release/steam.sh submit "$@"
